@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body{
+    display: flex;
+    width: 420px;
+    justify-content: center;
+    align-items: center;
+    background: #0f0f0f;
+    height: 50vh;
+    color: #eee;
+    padding: 20px;
+    border: 2px solid #eee;
+}
+
+.panel {
+    
+}
