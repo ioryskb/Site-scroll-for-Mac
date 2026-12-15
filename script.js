@@ -22,9 +22,9 @@ function stopScrolling() {
   clearInterval(scrollInterval)
 }
 
-scrollStart.addEventListener('click', ()=> {
+function startScrolling() {
   
-  if(!isScrolling){
+
     //Start scrolling
     isScrolling = true;
     scrollStart.textContent = "Stop Scrolling";
@@ -38,30 +38,54 @@ scrollStart.addEventListener('click', ()=> {
 
       if (reachedBottom){
         stopScrolling();
-        console.log("Bottom Reached!")
       }
     }, 15);
 
-  } else {
-    isScrolling = false;
-    scrollStart.textContent = "Start Scroll";
+};
 
-    //Stop the repeating timer
-  clearInterval(scrollInterval);
-  }
+      // Toggle signle function
+    function toggleScrolling() {
+      if (!isScrolling) {
+        startScrolling();
+      } else {
+        stopScrolling();
+      }
+    }
 
-});
+    // Button click now just calls toggleScrolling()
+    scrollStart.addEventListener('click', toggleScrolling);
+
+    // Listen for the Backtick (`) key to start\stop scrolling
+    document.addEventListener('keydown', (event) => {
+      
+      const tag = event.target.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || event.target.isContentEditable;
+      if (isTyping) return;
+
+      // Toggle scrolling on backtick (' ` ')
+      if(event.key === '`'){
+        event.preventDefault();
+        toggleScrolling();
+      }
+
+      // Escape key to stop if currently scrolling
+      if (event.key === 'Escape' && isScrolling) {
+        stopScrolling();
+      }
+    })
+
+
 
 scrollSpeedUp.addEventListener('click', ()=> {
   if(scrollSpeed < 10){
-  scrollSpeed++
-  updateSpeedDisplay()
+  scrollSpeed++;
+  updateSpeedDisplay();
   }
 })
 scrollSpeedDown.addEventListener('click', ()=> {
   if(scrollSpeed > 1){
-  scrollSpeed--
-  updateSpeedDisplay()
+  scrollSpeed--;
+  updateSpeedDisplay();
   }
   
 })
