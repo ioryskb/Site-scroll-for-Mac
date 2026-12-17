@@ -1,35 +1,107 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.panel{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #0f0f0f;
-    height: 100vh;
-    color: #eee;
-    padding: 20px;
-    border: 2px solid #8f4040;
+body {
+  width: 260px;
+  background: #121214;
+  color: #f4f4f5;
 }
 
-.scroll-buttons{
-    display: flex;
-    flex-direction: column;
-    border: 2px solid greenyellow;
-    padding: 20px 50px;
+.panel {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.scroll-buttons #scroll-start{
-    margin: 10px 10px;
-    padding: 10px;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.panel2{
-    display: block;
-    height: 100vh;
-    background: #8f4040;
+.header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.speed-badge {
+  background: #1e293b;
+  color: #a3e635;
+  border: 1px solid rgba(163, 230, 53, 0.3);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  background: #27272a;
+  color: #f4f4f5;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background: #3f3f46;
+}
+
+.btn-primary {
+  flex: 1;
+  height: 38px;
+  background: #a3e635;
+  color: #09090b;
+  font-size: 14px;
+}
+
+.btn-primary:hover {
+  background: #bef264;
+}
+
+/* Optional red style you can toggle when scrolling is active */
+.btn-primary.active {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.hint {
+  text-align: center;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+kbd {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  color: #e4e4e7;
 }

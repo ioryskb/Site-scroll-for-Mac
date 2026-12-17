@@ -1,36 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Scroll</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-    <div class="panel">
-
-
-        <div class="scroll-buttons">
-
-        <div class="heading">
-            <h2>Site Scroll</h2>
-            <p id="scroll-speed-text">Scroll Speed: 1</p>
-            <p id="help-text">Press ` to start scrolling</p>
-        </div>
-        <br>
-            <button id="scroll-speed-increase">🔼</button>
-            <button id="scroll-start">Start Scroll</button>
-            <button id="scroll-speed-decrease">🔽</button>
-        </div>
-
-       
+  <div class="panel">
+    <div class="header">
+      <h2>Site Scroll</h2>
+      <span id="scroll-speed-text" class="speed-badge">Speed: 2</span>
     </div>
 
-    <div class="panel2">
-        
+    <div class="controls">
+      <button id="scroll-speed-decrease" class="btn-icon" title="Decrease Speed">−</button>
+      <button id="scroll-start" class="btn-primary">Start Scroll</button>
+      <button id="scroll-speed-increase" class="btn-icon" title="Increase Speed">+</button>
     </div>
-    
-    <script src="script.js"></script>
+
+    <p class="hint">Press <kbd>`</kbd> to toggle • <kbd>Esc</kbd> to stop</p>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="popup.js"></script>
 </body>
 </html>
