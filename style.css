@@ -85,7 +85,7 @@ button:active {
   background: #bef264;
 }
 
-/* Optional red style you can toggle when scrolling is active */
+/* This is optional, might consider removing */
 .btn-primary.active {
   background: #ef4444;
   color: #ffffff;
@@ -96,7 +96,7 @@ button:active {
   font-size: 11px;
   color: #a1a1aa;
 }
-
+/* Translates to Keyboard down */
 kbd {
   background: #27272a;
   border: 1px solid #3f3f46;

@@ -1,3 +1,4 @@
+// Variables
 let scrollSpeed = 2;
 let isScrolling = false;
 let scrollInterval = null;
@@ -11,6 +12,7 @@ function startScrolling() {
   if (isScrolling) return;
   isScrolling = true;
 
+  // Scrolls every 15 miliseconds
   scrollInterval = setInterval(() => {
     window.scrollBy(0, scrollSpeed);
 
@@ -41,11 +43,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     scrollSpeed--;
   }
 
-  // Send the updated status and speed back to the popup UI
+  // Sending the updated status and speed back to the popup UI
   sendResponse({ isScrolling, scrollSpeed });
 });
 
-// Keyboard shortcuts directly on the webpage
+// Adding keyboard shortcuts directly on the webpage
 document.addEventListener('keydown', (event) => {
   const tag = event.target.tagName;
   const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || event.target.isContentEditable;
